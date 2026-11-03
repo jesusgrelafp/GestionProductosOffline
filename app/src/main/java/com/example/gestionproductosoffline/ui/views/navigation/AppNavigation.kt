@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.gestionproductosoffline.ui.views.navigation.Rutas
 import com.example.gestionproductosoffline.viewmodel.ProductViewModel
 
 @Composable
@@ -17,29 +18,29 @@ fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
 
     val uiState by viewModel.uiState.collectAsState()
     val navController: NavHostController = rememberNavController()
-    NavHost(navController, startDestination = "home") {
-        composable(route = "home") {
+    NavHost(navController, startDestination = Rutas.HOME) {
+        composable(route = Rutas.HOME) {
             HomeScreen(
                 products = uiState.products,
                 total = uiState.cartItems.sumOf { it.price * it.quantity },
-                onNavigateToDetail = {id -> navController.navigate("detalle/$id")},
-                onNavigateToCart = {navController.navigate("cart")}
+                onNavigateToDetail = {id -> navController.navigate(Rutas.detalle(id))},
+                onNavigateToCart = {navController.navigate(Rutas.CART)}
             )
         }
-        composable(route = "detalle/{id}",
-                    arguments = listOf(navArgument("id") {type = NavType.IntType})
+        composable(route = Rutas.DETALLE,
+            arguments = listOf(navArgument(Rutas.ARG_ID) {type = NavType.IntType})
         ) { backStackEntry ->
-               val id = backStackEntry.arguments?.getInt("id") ?: 0
-               val product = viewModel.getProductById(id)
-               DetailScreenAdvanced(
-                   product = product,
-                   onBack = {navController.popBackStack()},
-                   onAddToCart = { product, quantity -> viewModel.addToCart(product,quantity)
-                                   navController.popBackStack()
-                                 }
-               )
+            val id = backStackEntry.arguments?.getInt(Rutas.ARG_ID) ?: 0
+            val product = viewModel.getProductById(id)
+            DetailScreenAdvanced(
+                product = product,
+                onBack = {navController.popBackStack()},
+                onAddToCart = { product, quantity -> viewModel.addToCart(product,quantity)
+                    navController.popBackStack()
+                }
+            )
         }
-        composable(route = "cart") {
+        composable(route = Rutas.CART) {
             CartScreen(
                 cartItems = uiState.cartItems,
                 onBack = {navController.popBackStack()},

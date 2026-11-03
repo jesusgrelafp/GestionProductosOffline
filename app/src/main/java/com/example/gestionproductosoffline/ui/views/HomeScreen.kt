@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gestionproductosoffline.data.Product
-import com.example.gestionproductosoffline.ui.components.ProductListComponent
+import com.example.gestionproductosoffline.ui.components.ProductCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,8 +67,7 @@ fun HomeScreen(products: List<Product>,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             items(products) {
-                product -> ProductListComponent(product = product,
-                                                onClick = { id -> onNavigateToDetail(id)})
+                product -> ProductCard(product = product, onClick = { id -> onNavigateToDetail(id)})
             }
         }
     }
