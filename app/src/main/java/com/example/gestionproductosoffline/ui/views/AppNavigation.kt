@@ -21,7 +21,9 @@ fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
         composable(route = "home") {
             HomeScreen(
                 products = uiState.products,
-                onNavigateToDetail = {id -> navController.navigate("detalle/$id")}
+                total = uiState.cartItems.sumOf { it.price * it.quantity },
+                onNavigateToDetail = {id -> navController.navigate("detalle/$id")},
+                onNavigateToCart = {navController.navigate("cart")}
             )
         }
         composable(route = "detalle/{id}",
@@ -31,8 +33,18 @@ fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
                val product = viewModel.getProductById(id)
                DetailScreenAdvanced(
                    product = product,
-                   onBack = {navController.popBackStack()}
+                   onBack = {navController.popBackStack()},
+                   onAddToCart = { product, quantity -> viewModel.addToCart(product,quantity)
+                                   navController.popBackStack()
+                                 }
                )
+        }
+        composable(route = "cart") {
+            CartScreen(
+                cartItems = uiState.cartItems,
+                onBack = {navController.popBackStack()},
+                onRemoveFromCart = {id -> viewModel.removeFromCart(id)}
+            )
         }
     }
 }
