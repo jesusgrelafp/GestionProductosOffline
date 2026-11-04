@@ -1,4 +1,4 @@
-package com.example.gestionproductosoffline.ui.views
+package com.example.gestionproductosoffline.ui.views.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -10,6 +10,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.gestionproductosoffline.ui.views.DetailScreenAdvanced
+import com.example.gestionproductosoffline.ui.views.HomeScreen
 import com.example.gestionproductosoffline.viewmodel.ProductViewModel
 
 @Composable
@@ -17,22 +19,22 @@ fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
 
     val uiState by viewModel.uiState.collectAsState()
     val navController: NavHostController = rememberNavController()
-    NavHost(navController, startDestination = "home") {
-        composable(route = "home") {
+    NavHost(navController, startDestination = Rutas.HOME) {
+        composable(route = Rutas.HOME) {
             HomeScreen(
                 products = uiState.products,
-                onNavigateToDetail = {id -> navController.navigate("detalle/$id")}
+                onNavigateToDetail = {id -> navController.navigate(Rutas.detalle(id))}
             )
         }
-        composable(route = "detalle/{id}",
-                    arguments = listOf(navArgument("id") {type = NavType.IntType})
+        composable(route = Rutas.DETALLE,
+            arguments = listOf(navArgument(Rutas.ARG_ID) {type = NavType.IntType})
         ) { backStackEntry ->
-               val id = backStackEntry.arguments?.getInt("id") ?: 0
-               val product = viewModel.getProductById(id)
-               DetailScreenAdvanced(
-                   product = product,
-                   onBack = {navController.popBackStack()}
-               )
+            val id = backStackEntry.arguments?.getInt(Rutas.ARG_ID) ?: 0
+            val product = viewModel.getProductById(id)
+            DetailScreenAdvanced(
+                product = product,
+                onBack = {navController.popBackStack()}
+            )
         }
     }
 }

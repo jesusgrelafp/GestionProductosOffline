@@ -7,4 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Colores de la app -->
+    <color name="dato_destacado">#FF0000FF</color>  <!-- azul: precio y stock -->
+    <color name="en_stock">#FF4CAF50</color>        <!-- verde: producto disponible -->
+    <color name="agotado">#FFFF0000</color>         <!-- rojo: producto agotado -->
 </resources>

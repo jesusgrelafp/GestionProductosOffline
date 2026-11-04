@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">GestionProductosOffline</string>
+
+    <!-- Comunes -->
+    <string name="volver">Volver</string>
+    <string name="moneda">€</string>
+    <string name="unidades">uds.</string>
+
+    <!-- Lista de productos -->
+    <string name="lista_productos">Lista de productos</string>
+    <string name="stock">STOCK</string>
+    <string name="precio">PRECIO</string>
+
+    <!-- Detalle del producto -->
+    <string name="detalle_producto">Detalle del producto</string>
+    <string name="sku">SKU:</string>
+    <string name="en_stock">En Stock</string>
+    <string name="agotado">Agotado</string>
 </resources>
