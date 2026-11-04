@@ -20,8 +20,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gestionproductosoffline.R
 import com.example.gestionproductosoffline.data.Product
 import com.example.gestionproductosoffline.ui.components.ProductCard
 
@@ -43,7 +45,7 @@ fun HomeScreen(products: List<Product>,
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Lista de productos", Modifier.weight(2f))
+                        Text(stringResource(R.string.lista_productos), Modifier.weight(2f))
                         Column (modifier =  Modifier.fillMaxHeight().weight(1f),
                             verticalArrangement = Arrangement.Center,
                             horizontalAlignment = Alignment.CenterHorizontally
@@ -52,11 +54,11 @@ fun HomeScreen(products: List<Product>,
                             IconButton(onClick = { onNavigateToCart() }) {
                                 Icon(
                                     imageVector = Icons.Filled.ShoppingCart,
-                                    contentDescription = "Carrito"
+                                    contentDescription = stringResource(R.string.carrito)
                                 )
                             }
 
-                            Text("$totalText €", fontSize = 12.sp)
+                            Text("$totalText ${stringResource(R.string.moneda)}", fontSize = 12.sp)
                         }
                     }
                 }
@@ -66,7 +68,8 @@ fun HomeScreen(products: List<Product>,
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            items(products) {
+            items(items = products,
+                  key = { product -> product.id }) {
                 product -> ProductCard(product = product, onClick = { id -> onNavigateToDetail(id)})
             }
         }

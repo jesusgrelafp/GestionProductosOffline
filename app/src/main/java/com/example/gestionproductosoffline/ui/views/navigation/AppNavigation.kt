@@ -1,4 +1,4 @@
-package com.example.gestionproductosoffline.ui.views
+package com.example.gestionproductosoffline.ui.views.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -10,7 +10,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.gestionproductosoffline.ui.views.navigation.Rutas
+import com.example.gestionproductosoffline.ui.views.CartScreen
+import com.example.gestionproductosoffline.ui.views.DetailScreenAdvanced
+import com.example.gestionproductosoffline.ui.views.HomeScreen
 import com.example.gestionproductosoffline.viewmodel.ProductViewModel
 
 @Composable

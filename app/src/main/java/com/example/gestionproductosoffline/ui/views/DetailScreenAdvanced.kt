@@ -30,13 +30,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gestionproductosoffline.R
 import com.example.gestionproductosoffline.data.Product
 import com.example.gestionproductosoffline.ui.components.AddToCartDialog
 
@@ -53,13 +55,13 @@ fun  DetailScreenAdvanced(product: Product,
         topBar = {
             TopAppBar(title = {
                 Column() {
-                    Text("Detalle del producto")
-                    Text("SKU: ${product.sku}", fontSize = 12.sp )
+                    Text(stringResource(R.string.detalle_producto))
+                    Text("${stringResource(R.string.sku)} ${product.sku}", fontSize = 12.sp)
                 }
             },
             navigationIcon = {
                 IconButton(onClick = {onBack()}) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.volver))
                 }
             })
         }
@@ -119,25 +121,25 @@ fun  DetailScreenAdvanced(product: Product,
                     .padding(10.dp)
             ) {
                 val stockDisponible = if (product.stock != 0) true else false
-                val availabilityStatus = if (stockDisponible) "En Stock" else "Agotado"
+                val availabilityStatus = stringResource(if (stockDisponible) R.string.en_stock else R.string.agotado)
 
                 Text(
-                    text = "${product.price} €",
+                    text = "${product.price} ${stringResource(R.string.moneda)}",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = Color.Blue
+                    color = colorResource(R.color.dato_destacado)
                 )
 
-                val color = if (stockDisponible) Color(0xFF4CAF50) else Color.Red
+                val color = colorResource(if (stockDisponible) R.color.en_stock else R.color.agotado)
                 Text(
-                    text = " ${availabilityStatus}",
+                    text = availabilityStatus,
                     fontSize = 20.sp,
                     color = color
                 )
 
                 if (stockDisponible) {
                     Text(
-                        "${product.stock} uds.",
+                        "${product.stock} ${stringResource(R.string.unidades)}",
                         fontSize = 20.sp
                     )
                 }
@@ -156,12 +158,12 @@ fun  DetailScreenAdvanced(product: Product,
                 Button(
                     onClick = { showDialog = true}
                 ) {
-                    Text("Añadir al carrito")
+                    Text(stringResource(R.string.anadir_carrito))
                 }
 
                 if (showDialog) {
                     if ( product.stock == 0) {
-                        mensajeToast(mContext,"No hay stock disponible")
+                        mensajeToast(mContext, stringResource(R.string.sin_stock))
                         showDialog = false
                     } else {
                         AddToCartDialog(

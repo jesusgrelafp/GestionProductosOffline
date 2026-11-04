@@ -24,8 +24,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gestionproductosoffline.R
 import com.example.gestionproductosoffline.data.CartItem
 
 @Composable
@@ -43,8 +45,8 @@ fun CartListComponent(cartItem: CartItem,
         if (showDialog) {
             AlertDialog(
                 onDismissRequest = { showDialog = false },
-                title = { Text("Eliminar producto") },
-                text = { Text("¿Seguro que quieres eliminar '${cartItem.title}' del carrito?") },
+                title = { Text(stringResource(R.string.eliminar_producto)) },
+                text = { Text("${stringResource(R.string.confirmar_eliminar_inicio)} '${cartItem.title}' ${stringResource(R.string.confirmar_eliminar_fin)}") },
                 confirmButton = {
                     TextButton(
                         onClick = {
@@ -52,12 +54,12 @@ fun CartListComponent(cartItem: CartItem,
                             showDialog = false
                         }
                     ) {
-                        Text("Eliminar")
+                        Text(stringResource(R.string.eliminar))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showDialog = false }) {
-                        Text("Cancelar")
+                        Text(stringResource(R.string.cancelar))
                     }
                 }
             )
@@ -84,14 +86,14 @@ fun CartListComponent(cartItem: CartItem,
                     fontSize = 16.sp
                 )
                 Text(
-                    text = "Cantidad: ${cartItem.quantity}  Precio: ${cartItem.price}",
+                    text = "${stringResource(R.string.cantidad)} ${cartItem.quantity}  ${stringResource(R.string.precio_unitario)} ${cartItem.price}",
                     fontSize = 12.sp
                 )
             }
             val subTotal = cartItem.price * cartItem.quantity
             val subTotalText = String.format("%.2f", subTotal)
             Text(
-                text = "$subTotalText €",
+                text = "$subTotalText ${stringResource(R.string.moneda)}",
                 fontSize = 16.sp,
                 modifier = Modifier.padding(end = 8.dp)
             )
@@ -101,7 +103,7 @@ fun CartListComponent(cartItem: CartItem,
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Eliminar producto"
+                    contentDescription = stringResource(R.string.eliminar_producto)
                 )
             }
         }

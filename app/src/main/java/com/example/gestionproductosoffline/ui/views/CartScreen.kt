@@ -20,12 +20,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gestionproductosoffline.R
 import com.example.gestionproductosoffline.data.CartItem
 import com.example.gestionproductosoffline.ui.components.CartListComponent
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,11 +38,11 @@ fun CartScreen(cartItems: List<CartItem>,
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Carrito de la compra")
+                    Text(stringResource(R.string.carrito_compra))
                 },
                 navigationIcon =  {
                     IconButton(onClick = {onBack()}) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.volver))
                     }
                 }
             )}
@@ -53,7 +54,7 @@ fun CartScreen(cartItems: List<CartItem>,
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(50.dp))
-                    Text("Tu carrito está vacío", fontSize = 16.sp)
+                    Text(stringResource(R.string.carrito_vacio), fontSize = 16.sp)
                 }
             } else {
                 val total = cartItems.sumOf { it.price * it.quantity }
@@ -61,7 +62,7 @@ fun CartScreen(cartItems: List<CartItem>,
                 Row (Modifier.fillMaxWidth().padding(end =  50.dp),
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "Total: $totalText €", textAlign = TextAlign.End, fontSize = 24.sp,)
+                    Text(text = "${stringResource(R.string.total)} $totalText ${stringResource(R.string.moneda)}", textAlign = TextAlign.End, fontSize = 24.sp)
                 }
                 Spacer(modifier = Modifier.height(30.dp))
                 LazyColumn {
@@ -72,9 +73,6 @@ fun CartScreen(cartItems: List<CartItem>,
                         )
                     }
                 }
-
-
-
             }
         }
     }

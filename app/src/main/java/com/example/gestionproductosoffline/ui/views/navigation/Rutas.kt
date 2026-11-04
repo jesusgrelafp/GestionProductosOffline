@@ -1,8 +1,7 @@
 package com.example.gestionproductosoffline.ui.views.navigation
 /**
  * Rutas de navegación de la app.
- * Usa siempre estas constantes en el NavHost y al navegar: una errata
- * escrita a mano ("detale/3") hace que la app se cierre.
+ * Usa siempre estas constantes en el NavHost y al navegar
  */
 object Rutas {
     const val HOME = "home"

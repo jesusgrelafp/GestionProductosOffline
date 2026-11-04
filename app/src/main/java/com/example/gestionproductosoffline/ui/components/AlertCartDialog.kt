@@ -18,6 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.gestionproductosoffline.R
 
 @Composable
 fun AddToCartDialog(
@@ -30,16 +32,16 @@ fun AddToCartDialog(
         onDismissRequest = { onDismiss() },
         confirmButton = {
             TextButton(onClick = { onConfirm(quantity) }) {
-                Text("Añadir")
+                Text(stringResource(R.string.anadir))
             }
         },
         dismissButton = {
             TextButton(onClick = { onDismiss() } ) {
-                Text("Cancelar")
+                Text(stringResource(R.string.cancelar))
             }
         },
         title = {
-            Text("Selecciona la cantidad")
+            Text(stringResource(R.string.selecciona_cantidad))
         },
         text = {
             Row(
@@ -50,7 +52,7 @@ fun AddToCartDialog(
                 IconButton(
                     onClick = { if (quantity > 1) quantity-- }
                 ) {
-                    Icon(imageVector = Icons.Default.KeyboardArrowDown, contentDescription = "Menos")
+                    Icon(imageVector = Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.menos))
                 }
 
                 Text(
@@ -61,7 +63,7 @@ fun AddToCartDialog(
                 IconButton(
                     onClick = { quantity++ }
                 ) {
-                    Icon(imageVector = Icons.Default.KeyboardArrowUp, contentDescription = "Más")
+                    Icon(imageVector = Icons.Default.KeyboardArrowUp, contentDescription = stringResource(R.string.mas))
                 }
             }
         }
