@@ -36,34 +36,45 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gestionproductosoffline.R
+import com.example.gestionproductosoffline.data.DataSource
 import com.example.gestionproductosoffline.data.Product
 import com.example.gestionproductosoffline.ui.components.AddToCartDialog
+import com.example.gestionproductosoffline.ui.theme.NavigationComposeTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun  DetailScreenAdvanced(product: Product,
-                          onBack: () -> Unit,
-                          onAddToCart: (Product, Int) -> Unit
+fun DetailScreenAdvanced(
+    product: Product,
+    onBack: () -> Unit,
+    onAddToCart: (Product, Int) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val mContext = LocalContext.current
+    val textoSinStock = stringResource(R.string.sin_stock)
     val scrollState = rememberScrollState()
     var showDialog by remember { mutableStateOf(false) }
+    val stockDisponible = product.stock > 0
+
     Scaffold(
+        modifier = modifier,
         topBar = {
-            TopAppBar(title = {
-                Column() {
-                    Text(stringResource(R.string.detalle_producto))
-                    Text("${stringResource(R.string.sku)} ${product.sku}", fontSize = 12.sp)
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(stringResource(R.string.detalle_producto))
+                        Text("${stringResource(R.string.sku)} ${product.sku}", fontSize = 12.sp)
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.volver))
+                    }
                 }
-            },
-            navigationIcon = {
-                IconButton(onClick = {onBack()}) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.volver))
-                }
-            })
+            )
         }
     ) { contentPadding ->
 
@@ -78,7 +89,7 @@ fun  DetailScreenAdvanced(product: Product,
             // Imagen principal
             Image(
                 painter = painterResource(product.image),
-                contentDescription = product.description
+                contentDescription = product.title
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -120,9 +131,6 @@ fun  DetailScreenAdvanced(product: Product,
                     .fillMaxWidth()
                     .padding(10.dp)
             ) {
-                val stockDisponible = if (product.stock != 0) true else false
-                val availabilityStatus = stringResource(if (stockDisponible) R.string.en_stock else R.string.agotado)
-
                 Text(
                     text = "${product.price} ${stringResource(R.string.moneda)}",
                     fontSize = 20.sp,
@@ -130,16 +138,15 @@ fun  DetailScreenAdvanced(product: Product,
                     color = colorResource(R.color.dato_destacado)
                 )
 
-                val color = colorResource(if (stockDisponible) R.color.en_stock else R.color.agotado)
                 Text(
-                    text = availabilityStatus,
+                    text = stringResource(if (stockDisponible) R.string.en_stock else R.string.agotado),
                     fontSize = 20.sp,
-                    color = color
+                    color = colorResource(if (stockDisponible) R.color.en_stock else R.color.agotado)
                 )
 
                 if (stockDisponible) {
                     Text(
-                        "${product.stock} ${stringResource(R.string.unidades)}",
+                        text = "${product.stock} ${stringResource(R.string.unidades)}",
                         fontSize = 20.sp
                     )
                 }
@@ -147,34 +154,28 @@ fun  DetailScreenAdvanced(product: Product,
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            Row (
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(4.dp)
-            ) {
-
-                Button(
-                    onClick = { showDialog = true}
-                ) {
-                    Text(stringResource(R.string.anadir_carrito))
-                }
-
-                if (showDialog) {
-                    if ( product.stock == 0) {
-                        mensajeToast(mContext, stringResource(R.string.sin_stock))
-                        showDialog = false
+            // Botón para añadir al carrito: si no hay stock, avisa con un Toast
+            Button(
+                onClick = {
+                    if (stockDisponible) {
+                        showDialog = true
                     } else {
-                        AddToCartDialog(
-                            onDismiss = { showDialog = false },
-                            onConfirm = { quantity ->
-                                showDialog = false
-                                onAddToCart(product, quantity)
-                            }
-                        )
+                        mensajeToast(mContext, textoSinStock)
                     }
-                }
+                },
+                modifier = Modifier.padding(4.dp)
+            ) {
+                Text(stringResource(R.string.anadir_carrito))
+            }
+
+            if (showDialog) {
+                AddToCartDialog(
+                    onDismiss = { showDialog = false },
+                    onConfirm = { quantity ->
+                        showDialog = false
+                        onAddToCart(product, quantity)
+                    }
+                )
             }
         }
     }
@@ -184,4 +185,26 @@ fun mensajeToast(context: Context, text: String) {
     Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
 }
 
+@Preview(showBackground = true, name = "Con stock")
+@Composable
+fun DetailScreenAdvancedPreview() {
+    NavigationComposeTheme {
+        DetailScreenAdvanced(
+            product = DataSource.products[3],
+            onBack = {},
+            onAddToCart = { _, _ -> }
+        )
+    }
+}
 
+@Preview(showBackground = true, name = "Agotado")
+@Composable
+fun DetailScreenAdvancedAgotadoPreview() {
+    NavigationComposeTheme {
+        DetailScreenAdvanced(
+            product = DataSource.products[3].copy(stock = 0),
+            onBack = {},
+            onAddToCart = { _, _ -> }
+        )
+    }
+}

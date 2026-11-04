@@ -25,46 +25,50 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gestionproductosoffline.R
 import com.example.gestionproductosoffline.data.CartItem
+import com.example.gestionproductosoffline.ui.theme.NavigationComposeTheme
 
 @Composable
-fun CartListComponent(cartItem: CartItem,
-                      onRemoveFromCart: (Int) -> Unit) {
-    Card (
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+fun CartListComponent(
+    cartItem: CartItem,
+    onRemoveFromCart: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    // Estado local: controla si el diálogo de confirmación se muestra
+    var showDialog by remember { mutableStateOf(false) }
+
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = { Text(stringResource(R.string.eliminar_producto)) },
+            text = { Text("${stringResource(R.string.confirmar_eliminar_inicio)} '${cartItem.title}' ${stringResource(R.string.confirmar_eliminar_fin)}") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onRemoveFromCart(cartItem.id)
+                        showDialog = false
+                    }
+                ) {
+                    Text(stringResource(R.string.eliminar))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDialog = false }) {
+                    Text(stringResource(R.string.cancelar))
+                }
+            }
+        )
+    }
+
+    Card(
+        modifier = modifier.fillMaxWidth().padding(vertical = 4.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = CardDefaults.elevatedShape
     ) {
-
-        // Estado local: controla si el diálogo se muestra
-        var showDialog by remember { mutableStateOf(false) }
-
-        if (showDialog) {
-            AlertDialog(
-                onDismissRequest = { showDialog = false },
-                title = { Text(stringResource(R.string.eliminar_producto)) },
-                text = { Text("${stringResource(R.string.confirmar_eliminar_inicio)} '${cartItem.title}' ${stringResource(R.string.confirmar_eliminar_fin)}") },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            onRemoveFromCart(cartItem.id)
-                            showDialog = false
-                        }
-                    ) {
-                        Text(stringResource(R.string.eliminar))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showDialog = false }) {
-                        Text(stringResource(R.string.cancelar))
-                    }
-                }
-            )
-        }
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -98,9 +102,7 @@ fun CartListComponent(cartItem: CartItem,
                 modifier = Modifier.padding(end = 8.dp)
             )
 
-            IconButton(
-                onClick = { showDialog = true }
-            ) {
+            IconButton(onClick = { showDialog = true }) {
                 Icon(
                     imageVector = Icons.Default.Delete,
                     contentDescription = stringResource(R.string.eliminar_producto)
@@ -108,12 +110,15 @@ fun CartListComponent(cartItem: CartItem,
             }
         }
     }
+}
 
-
-
-
-
-
-
-
+@Preview(showBackground = true)
+@Composable
+fun CartListComponentPreview() {
+    NavigationComposeTheme {
+        CartListComponent(
+            cartItem = CartItem(id = 34, title = "Café Nescafé", image = R.drawable.nescafe, price = 7.99, quantity = 2),
+            onRemoveFromCart = {}
+        )
+    }
 }
