@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -53,22 +54,27 @@ fun CartScreen(
             )
         }
     ) { contentPadding ->
-        Column(modifier = Modifier.padding(contentPadding)) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding)
+                .padding(16.dp)
+        ) {
 
             if (cartItems.isEmpty()) {
                 Column(
-                    Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxSize(),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Spacer(Modifier.height(50.dp))
                     Text(stringResource(R.string.carrito_vacio), fontSize = 16.sp)
                 }
             } else {
                 val total = cartItems.sumOf { it.price * it.quantity }
                 val totalText = String.format("%.2f", total)
                 Row(
-                    Modifier.fillMaxWidth().padding(end = 50.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -78,8 +84,12 @@ fun CartScreen(
                         fontSize = 24.sp
                     )
                 }
-                Spacer(modifier = Modifier.height(30.dp))
-                LazyColumn {
+                Spacer(modifier = Modifier.height(16.dp))
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) {
                     items(items = cartItems, key = { cartItem -> cartItem.id }) { cartItem ->
                         CartListComponent(
                             cartItem = cartItem,
