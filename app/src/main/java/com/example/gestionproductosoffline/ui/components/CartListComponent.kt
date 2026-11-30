@@ -1,12 +1,12 @@
 package com.example.gestionproductosoffline.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
@@ -23,11 +23,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.example.gestionproductosoffline.R
 import com.example.gestionproductosoffline.data.CartItem
 import com.example.gestionproductosoffline.ui.theme.NavigationComposeTheme
@@ -77,10 +81,17 @@ fun CartListComponent(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Image(
-                painter = painterResource(cartItem.image),
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(cartItem.image)
+                    .crossfade(true)
+                    .build(),
                 contentDescription = cartItem.title,
-                modifier = Modifier.padding(end = 20.dp)
+                placeholder = painterResource(R.drawable.loading_img),
+                error = painterResource(R.drawable.ic_broken_image),
+                modifier = Modifier
+                    .padding(end = 20.dp)
+                    .size(50.dp)
             )
             Column(
                 modifier = Modifier.weight(1f)
@@ -117,7 +128,7 @@ fun CartListComponent(
 fun CartListComponentPreview() {
     NavigationComposeTheme {
         CartListComponent(
-            cartItem = CartItem(id = 34, title = "Café Nescafé", image = R.drawable.nescafe, price = 7.99, quantity = 2),
+            cartItem = CartItem(id = 1, title = "Essence Mascara Lash Princess", price = 9.99, quantity = 2),
             onRemoveFromCart = {}
         )
     }

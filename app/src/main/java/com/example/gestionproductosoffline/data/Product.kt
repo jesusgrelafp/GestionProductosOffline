@@ -1,7 +1,12 @@
 package com.example.gestionproductosoffline.data
 
-import androidx.annotation.DrawableRes
+import kotlinx.serialization.Serializable
 
+/**
+ * Producto tal como llega en el JSON de DummyJSON.
+ * Solo se declaran los campos que usa la app; el resto se ignora (ignoreUnknownKeys).
+ */
+@Serializable
 data class Product(
     val id: Int,
     val title: String,
@@ -11,6 +16,6 @@ data class Product(
     val price: Double = 0.0,
     val sku: String = "",
     val availabilityStatus: String = "",
-    @DrawableRes val image: Int = 0,
+    val images: List<String> = emptyList(),
     val thumbnail: String = ""
 )

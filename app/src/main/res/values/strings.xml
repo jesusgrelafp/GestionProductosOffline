@@ -13,6 +13,11 @@
     <string name="stock">STOCK</string>
     <string name="precio">PRECIO</string>
 
+    <!-- Carga desde DummyJSON -->
+    <string name="loading">Cargando…</string>
+    <string name="loading_failed">No se han podido cargar los productos</string>
+    <string name="retry">Reintentar</string>
+
     <!-- Detalle del producto -->
     <string name="detalle_producto">Detalle del producto</string>
     <string name="sku">SKU:</string>

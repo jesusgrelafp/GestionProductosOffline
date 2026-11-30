@@ -16,7 +16,7 @@ import com.example.gestionproductosoffline.ui.views.HomeScreen
 import com.example.gestionproductosoffline.viewmodel.ProductViewModel
 
 @Composable
-fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
+fun AppNavigation(viewModel: ProductViewModel = viewModel(factory = ProductViewModel.Factory)) {
 
     val uiState by viewModel.uiState.collectAsState()
     val navController: NavHostController = rememberNavController()
@@ -24,9 +24,11 @@ fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
         composable(route = Rutas.HOME) {
             HomeScreen(
                 products = uiState.products,
+                apiQueryState = uiState.apiQueryState,
                 total = uiState.cartItems.sumOf { it.price * it.quantity },
                 onNavigateToDetail = {id -> navController.navigate(Rutas.detalle(id))},
-                onNavigateToCart = {navController.navigate(Rutas.CART)}
+                onNavigateToCart = {navController.navigate(Rutas.CART)},
+                retryAction = viewModel::getProducts
             )
         }
         composable(route = Rutas.DETALLE,

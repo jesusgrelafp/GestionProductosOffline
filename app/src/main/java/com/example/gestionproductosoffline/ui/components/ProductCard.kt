@@ -1,6 +1,5 @@
 package com.example.gestionproductosoffline.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -26,8 +26,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.example.gestionproductosoffline.R
-import com.example.gestionproductosoffline.data.DataSource
 import com.example.gestionproductosoffline.data.Product
 import com.example.gestionproductosoffline.ui.theme.NavigationComposeTheme
 
@@ -53,10 +55,15 @@ fun ProductCard(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(8.dp)
         ) {
-            // Imagen
-            Image(
-                painter = painterResource(product.image),
+            // Imagen: se descarga de Internet con Coil
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(product.thumbnail)
+                    .crossfade(true)
+                    .build(),
                 contentDescription = product.title,
+                placeholder = painterResource(R.drawable.loading_img),
+                error = painterResource(R.drawable.ic_broken_image),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(80.dp)
@@ -119,12 +126,26 @@ fun ProductCard(
     }
 }
 
+
+/** Producto de ejemplo para las vistas previas (en ejecución los datos llegan de DummyJSON). */
+private val productoEjemplo = Product(
+    id = 1,
+    title = "Essence Mascara Lash Princess",
+    description = "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects.",
+    category = "beauty",
+    stock = 99,
+    price = 9.99,
+    sku = "BEA-ESS-ESS-001",
+    availabilityStatus = "In Stock",
+    thumbnail = "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
+)
+
 @Preview(showBackground = true)
 @Composable
 fun ProductCardPreview() {
     NavigationComposeTheme {
         ProductCard(
-            product = DataSource.products[3],
+            product = productoEjemplo,
             onClick = {}
         )
     }

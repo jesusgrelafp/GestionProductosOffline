@@ -2,7 +2,6 @@ package com.example.gestionproductosoffline.ui.views
 
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -39,8 +39,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.example.gestionproductosoffline.R
-import com.example.gestionproductosoffline.data.DataSource
 import com.example.gestionproductosoffline.data.Product
 import com.example.gestionproductosoffline.ui.components.AddToCartDialog
 import com.example.gestionproductosoffline.ui.theme.NavigationComposeTheme
@@ -86,10 +88,16 @@ fun DetailScreenAdvanced(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // Imagen principal
-            Image(
-                painter = painterResource(product.image),
-                contentDescription = product.title
+            // Imagen principal: la primera de la lista de imágenes (o la miniatura si no hay)
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(product.images.firstOrNull() ?: product.thumbnail)
+                    .crossfade(true)
+                    .build(),
+                contentDescription = product.title,
+                placeholder = painterResource(R.drawable.loading_img),
+                error = painterResource(R.drawable.ic_broken_image),
+                modifier = Modifier.size(300.dp)
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -185,12 +193,26 @@ fun mensajeToast(context: Context, text: String) {
     Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
 }
 
+
+/** Producto de ejemplo para las vistas previas (en ejecución los datos llegan de DummyJSON). */
+private val productoEjemplo = Product(
+    id = 1,
+    title = "Essence Mascara Lash Princess",
+    description = "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects.",
+    category = "beauty",
+    stock = 99,
+    price = 9.99,
+    sku = "BEA-ESS-ESS-001",
+    availabilityStatus = "In Stock",
+    thumbnail = "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
+)
+
 @Preview(showBackground = true, name = "Con stock")
 @Composable
 fun DetailScreenAdvancedPreview() {
     NavigationComposeTheme {
         DetailScreenAdvanced(
-            product = DataSource.products[3],
+            product = productoEjemplo,
             onBack = {},
             onAddToCart = { _, _ -> }
         )
@@ -202,7 +224,7 @@ fun DetailScreenAdvancedPreview() {
 fun DetailScreenAdvancedAgotadoPreview() {
     NavigationComposeTheme {
         DetailScreenAdvanced(
-            product = DataSource.products[3].copy(stock = 0),
+            product = productoEjemplo.copy(stock = 0),
             onBack = {},
             onAddToCart = { _, _ -> }
         )

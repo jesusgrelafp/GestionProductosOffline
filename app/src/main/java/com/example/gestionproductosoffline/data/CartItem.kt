@@ -1,11 +1,12 @@
 package com.example.gestionproductosoffline.data
 
-import androidx.annotation.DrawableRes
-
+/**
+ * Línea del carrito. La imagen es ahora la URL de la miniatura del producto.
+ */
 data class CartItem(
     val id: Int,
     val title: String,
-    @DrawableRes val image: Int = 0,
+    val image: String = "",
     val price: Double,
     val quantity: Int = 1
 )

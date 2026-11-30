@@ -108,8 +108,8 @@ fun CartScreenPreview() {
     NavigationComposeTheme {
         CartScreen(
             cartItems = listOf(
-                CartItem(id = 34, title = "Café Nescafé", image = R.drawable.nescafe, price = 7.99, quantity = 2),
-                CartItem(id = 31, title = "Limón", image = R.drawable.lemon, price = 0.79, quantity = 5)
+                CartItem(id = 1, title = "Essence Mascara Lash Princess", price = 9.99, quantity = 2),
+                CartItem(id = 2, title = "Eyeshadow Palette with Mirror", price = 19.99, quantity = 1)
             ),
             onBack = {},
             onRemoveFromCart = {}
